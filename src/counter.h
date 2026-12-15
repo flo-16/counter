@@ -27,10 +27,15 @@ void Counter::update() {
   if (millis() >= nextTick) {
     nextTick += interval;
     uint16_t newValue = (currentValue + 1) % range; // Increment current value and wrap around using modulo
-    if (prozentual && (newValue % percentInterval == 0)) {
-        currentValue = newValue; // Increment current value and wrap around using modulo     
-    } else {  
-      currentValue = newValue; // Increment current value and wrap around using modulo
+    switch (prozentual) {
+      case true:
+        if (newValue % percentInterval == 0) {
+          currentValue = newValue; // Increment current value and wrap around using modulo     
+        }
+        break;
+      case false:
+        currentValue = newValue; // Increment current value and wrap around using modulo
+        break;
     }
   }
 }
