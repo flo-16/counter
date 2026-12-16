@@ -1,8 +1,7 @@
-//#include <Arduino.h>
 #include "counter.h"
 
-//Counter counter(4000, 0, 256); // Create a counter with a period of 4000 ms, starting at 0, with a range of 256
-Counter counter(4000, 0, 256, 5); // Create a counter with a period of 4000 ms, starting at 0, with a range of 256 and a percentage of 5
+Counter counter(4000, 0, 256); // Create a counter with a period of 4000 ms, starting at 0, with a range of 256(0 to 255)
+//Counter counter(4000, 0, 256, 5); // Create a counter with a period of 4000 ms, starting at 0, with a range of 256 and a percentage of 5
 
 void setup() {
 }
